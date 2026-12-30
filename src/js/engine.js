@@ -268,7 +268,7 @@ AD.Engine = class {
   }
 
   makeAtlas(cw, ch) {
-    const gl = this.gl, ramp = ' .:-~=+*<>%&$#@', edges = '|-/\\';
+    const gl = this.gl, ramp = ' .,:-~;=+<>*%$#@', edges = '|-/\\';
     const all = ramp + edges;
     const c = document.createElement('canvas');
     c.width = cw * all.length; c.height = ch;

@@ -391,7 +391,7 @@ AD.Game = class {
     }
     c.tx = AD.damp(c.tx, p.x, 12, dt); c.tz = AD.damp(c.tz, p.z, 12, dt);
     c.ty = AD.damp(c.ty, p.y + 1.3, p.ground ? 6 : 4.5, dt);
-    const dist = this.engine.aspect < 1 ? 8.2 : 7.4;
+    const dist = this.engine.aspect < 1 ? 7 : 6.8;
     this.fx.shake = Math.max(0, this.fx.shake - dt * 1.6);
     const sh = this.fx.shake;
     c.x = c.tx + Math.sin(c.yaw) * Math.cos(c.pitch) * dist + (Math.random() - 0.5) * sh;
