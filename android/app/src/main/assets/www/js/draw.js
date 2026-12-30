@@ -61,35 +61,6 @@
     return n;
   };
 
-  /* the hero: a horned lantern spirit with a ringed body and two floating hands */
-  G.drawHero = function (x, y, z, face, k, squash, run) {
-    const E = this.engine, t = this.time;
-    const body = this.skinColor(), trim = (AD.SKINS[AD.save.data.skin] || AD.SKINS[0]).b;
-    const fx = -Math.sin(face), fz = -Math.cos(face), rx = Math.cos(face), rz = -Math.sin(face);
-    const w = k * (1 + squash * 0.5), h = k * (1 - squash);
-    const part = (mesh, side, up, fwd, sx, sy, sz, col, emit, ry = face, tiltX = 0, tiltZ = 0) =>
-      E.draw(mesh, x + (rx * side + fx * fwd) * w, y + up * h, z + (rz * side + fz * fwd) * w, sx * w, sy * h, sz * w, ry, tiltX, tiltZ, col, emit, 0);
-
-    /* tail, spine and ribs */
-    part('pyramid', 0, 0.16, 0, 0.3, 0.34, 0.3, trim, 0.6, -t * 5, Math.PI);
-    part('cube', 0, 0.68, 0, 0.14, 0.74, 0.14, [0.3, 0.2, 0.45], 0);
-    [0.54, 0.78, 0.92].forEach((size, i) => {
-      part('torus', Math.sin(t * 3 + i) * 0.015, 0.36 + i * 0.27, 0, size, size * 0.72, size, body, 0.3);
-    });
-    part('octa', 0, 0.72, 0.4, 0.22, 0.3, 0.16, trim, 0.9);
-
-    /* head, visor and horns */
-    part('ico', 0, 1.36, 0, 0.72, 0.66, 0.72, body, 0.28);
-    part('cube', 0, 1.36, 0.34, 0.44, 0.13, 0.1, trim, 1);
-    for (const s of [-1, 1]) part('pyramid', s * 0.27, 1.72, -0.02, 0.16, 0.46, 0.16, trim, 0.55, face, 0, s * -0.45);
-
-    /* hands swing while running */
-    for (const s of [-1, 1]) {
-      const swing = Math.sin(t * 11) * 0.3 * run * s;
-      part('octa', s * 0.82, 0.74 + Math.sin(t * 3 + s) * 0.07, swing, 0.27, 0.4, 0.27, body, 0.5, face + t * 2 * s);
-    }
-  };
-
   G.drawMenuScene = function () {
     const E = this.engine, t = this.time, c = this.cam;
     const tiles = [];
@@ -104,11 +75,12 @@
       orbit.push({ x: Math.cos(a) * 5, y: 0.6 + Math.sin(a * 2 + i) * 1.2, z: Math.sin(a) * 5, c: i % 2 ? GOLD : PURPLE });
     }
     setLights(E, [{ x: 0, y: 0.6, z: 0, c: [0.5, 0.3, 0.9] }, ...orbit.map(o => ({ x: o.x, y: o.y, z: o.z, c: mix(o.c, [0, 0, 0], 0.25) }))], c);
-    setBoxes(E, [{ x: 0, y: 0.6, z: 0, w: 0.8, h: 1.6, d: 0.8 }, ...orbit.map(o => ({ x: o.x, y: o.y, z: o.z, w: 0.6, h: 0.6, d: 0.6 }))]);
+    setBoxes(E, [{ x: 0, y: 0.6, z: 0, w: 2, h: 2, d: 2 }, ...orbit.map(o => ({ x: o.x, y: o.y, z: o.z, w: 0.6, h: 0.6, d: 0.6 }))]);
     E.begin(c, t);
     for (const s of tiles) E.draw('cube', s.x, s.y, s.z, s.w, s.h, s.d, 0, 0, 0, s.r < 0.5 ? GOLD : PURPLE, 0, 1);
-    this.drawHero(0, -1.3, 0, Math.PI + Math.sin(t * 0.6) * 0.9, 2.5, 0, 0.15);
-    E.draw('ring', 0, -2.9, 0, 4.6, 4.6, 4.6, t * 0.4, 0, 0, GOLD, 0.6, 0);
+    E.draw('ico', 0, 0.6, 0, 3, 3, 3, t * 0.5, t * 0.3, 0, [0.72, 0.5, 1], 0.05, 0);
+    E.draw('torus', 0, 0.6, 0, 5, 5, 5, t * 0.3, 1.1 + Math.sin(t * 0.5) * 0.4, t * 0.4, GOLD, 0.05, 0);
+    E.draw('ring', 0, 0.6, 0, 6.6, 6.6, 6.6, -t * 0.4, -0.7, t * 0.3, WHITE, 0.4, 0);
     for (const o of orbit) E.draw('octa', o.x, o.y, o.z, 0.8, 1.2, 0.8, t * 2, 0, 0, o.c, 0.25, 0);
     for (let i = 0; i < 3; i++) {
       const a = t * 1.7 + i * 2.09;
@@ -280,8 +252,15 @@
       for (const s of L.solids) if (s.active && Math.abs(p.x - s.x) < s.w / 2 && Math.abs(p.z - s.z) < s.d / 2 && s.y + s.h / 2 <= p.y + 0.05) ground = Math.max(ground, s.y + s.h / 2);
       if (ground > -Infinity && this.state === 'play' && !p.ground) E.draw('ring', p.x, ground + 0.06, p.z, 1.15, 1.15, 1.15, 0, 0, 0, WHITE, 1, 0);
       if (!blink) {
-        const run = p.ground ? Math.min(1, Math.hypot(p.vx, p.vz) / 6) : 0.4;
-        this.drawHero(p.x, p.y + (p.ground ? Math.sin(t * 5) * 0.04 : 0), p.z, p.face + p.spin, 1.25, p.squash, run);
+        const sx = 1.18 * (1 + p.squash * 0.5), sy = 1.18 * (1 - p.squash), f = p.face + p.spin;
+        const hover = p.ground ? Math.sin(t * 5) * 0.04 : 0;
+        const y = p.y + 0.66 * sy + hover;
+        const fx = -Math.sin(f), fz = -Math.cos(f);
+        E.draw('ico', p.x, y, p.z, 0.98 * sx, 0.98 * sy, 0.98 * sx, f, 0, 0, skin, 0.55, 0);
+        E.draw('cube', p.x + fx * 0.42, y + 0.1, p.z + fz * 0.42, 0.46, 0.15, 0.14, f, 0, 0, WHITE, 1, 0);
+        E.draw('torus', p.x, y - 0.08, p.z, 1.45 * sx, 1.1, 1.45 * sx, t * 3, 0.28, 0, skinB, 0.35, 0);
+        E.draw('pyramid', p.x, p.y + 0.14 + hover, p.z, 0.4, 0.34, 0.4, -t * 6, Math.PI, 0, skinB, 0.7, 0);
+        E.draw('octa', p.x, y + 0.85 * sy + Math.sin(t * 3) * 0.06, p.z, 0.2, 0.3, 0.2, t * 4, 0, 0, skinB, 0.9, 0);
       }
     }
     E.particles(this.fillParticles(th.mote, c.tx, c.ty, c.tz, E.detail === 'low' ? 60 : 130));
