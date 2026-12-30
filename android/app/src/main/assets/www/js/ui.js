@@ -11,6 +11,8 @@
     C: ['.####', '#....', '#....', '#....', '.####'], I: ['#####', '..#..', '..#..', '..#..', '#####'],
     D: ['####.', '#...#', '#...#', '#...#', '####.'], M: ['#...#', '##.##', '#.#.#', '#...#', '#...#'],
     E: ['#####', '#....', '####.', '#....', '#####'], N: ['#...#', '##..#', '#.#.#', '#..##', '#...#'],
+    P: ['####.', '#...#', '####.', '#....', '#....'], R: ['####.', '#...#', '####.', '#..#.', '#...#'],
+    T: ['#####', '..#..', '..#..', '..#..', '..#..'],
     O: ['.###.', '#...#', '#...#', '#...#', '.###.']
   };
   const banner = (word, chars) => [0, 1, 2, 3, 4].map(r => [...word].map((l, i) =>
@@ -307,7 +309,7 @@
     AD.app = { game, engine, startLevel, startEndless };
     window.gameBack = back;
     $('title1').textContent = banner('ASCII', '#@#%');
-    $('title2').textContent = banner('DIMENSION', '@#&#');
+    $('title2').textContent = banner('SPIRIT', '@#&#');
     bindButtons(); bindControls();
     window.addEventListener('resize', () => engine.resize(false));
     window.addEventListener('pointerdown', () => AD.audio.init());

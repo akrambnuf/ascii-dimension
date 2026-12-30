@@ -64,7 +64,7 @@ AD.m4 = {
 
 /* persistent save data (works offline; silently falls back to memory) */
 AD.save = (() => {
-  const KEY = 'ascii-dimension-v1';
+  const KEY = 'ascii-spirit-v1';
   const fresh = () => ({
     levels: {}, unlocked: 1, endlessBest: 0, endlessDepth: 0, skin: 0,
     settings: { sound: true, music: 0.6, sfx: 0.8, detail: 'medium', sens: 1, autoCam: true, invertY: false, haptics: true, fps: false }

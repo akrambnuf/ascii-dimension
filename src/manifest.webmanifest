@@ -1,6 +1,6 @@
 {
-  "name": "ASCII Dimension",
-  "short_name": "ASCII Dim",
+  "name": "ASCII Spirit",
+  "short_name": "ASCII Spirit",
   "description": "A 3D adventure rendered in ASCII",
   "start_url": "./index.html",
   "scope": "./",

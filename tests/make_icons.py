@@ -18,7 +18,7 @@ def icon(size, pad, path):
                 continue
             light = (0.95 if x < 0 else 0.6) if y < 0 else (0.5 if x < 0 else 0.25)
             ch = '-=+*#%@'[min(6, int(light * 7))]
-            col = (255, 201, 77) if y < 0 and x < 0 else (255, 255, 255) if y < 0 else (155, 92, 255)
+            col = (255, 255, 255) if y < 0 else (255, 201, 77)
             if abs(x) * 1.15 + abs(y) > 0.86:
                 ch = '/' if x * y < 0 else '\\'
             d.text((size * pad + (i + .5) * cell, size * pad + (j + .5) * cell), ch, font=font, fill=col, anchor='mm')

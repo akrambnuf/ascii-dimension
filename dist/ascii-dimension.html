@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ASCII Dimension</title>
-<meta name="claude:search" content="ASCII Dimension is a 3D platform adventure game drawn entirely in ASCII characters. Collect data shards, avoid lasers and sentinels, and reach the portal across 12 levels and an endless mode. Purple, white and gold on black, with touch and keyboard controls.">
+<title>ASCII Spirit</title>
+<meta name="claude:search" content="ASCII Spirit is a 3D platform adventure drawn entirely in ASCII characters, starring a horned lantern spirit. Collect data shards, avoid lasers and sentinels, and reach the portal across 12 levels and an endless mode. Purple, white and gold on black, with touch and keyboard controls.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
@@ -262,7 +262,7 @@ AD.m4 = {
 
 /* persistent save data (works offline; silently falls back to memory) */
 AD.save = (() => {
-  const KEY = 'ascii-dimension-v1';
+  const KEY = 'ascii-spirit-v1';
   const fresh = () => ({
     levels: {}, unlocked: 1, endlessBest: 0, endlessDepth: 0, skin: 0,
     settings: { sound: true, music: 0.6, sfx: 0.8, detail: 'medium', sens: 1, autoCam: true, invertY: false, haptics: true, fps: false }
@@ -1780,6 +1780,8 @@ AD.Game = class {
     C: ['.####', '#....', '#....', '#....', '.####'], I: ['#####', '..#..', '..#..', '..#..', '#####'],
     D: ['####.', '#...#', '#...#', '#...#', '####.'], M: ['#...#', '##.##', '#.#.#', '#...#', '#...#'],
     E: ['#####', '#....', '####.', '#....', '#####'], N: ['#...#', '##..#', '#.#.#', '#..##', '#...#'],
+    P: ['####.', '#...#', '####.', '#....', '#....'], R: ['####.', '#...#', '####.', '#..#.', '#...#'],
+    T: ['#####', '..#..', '..#..', '..#..', '..#..'],
     O: ['.###.', '#...#', '#...#', '#...#', '.###.']
   };
   const banner = (word, chars) => [0, 1, 2, 3, 4].map(r => [...word].map((l, i) =>
@@ -2076,7 +2078,7 @@ AD.Game = class {
     AD.app = { game, engine, startLevel, startEndless };
     window.gameBack = back;
     $('title1').textContent = banner('ASCII', '#@#%');
-    $('title2').textContent = banner('DIMENSION', '@#&#');
+    $('title2').textContent = banner('SPIRIT', '@#&#');
     bindButtons(); bindControls();
     window.addEventListener('resize', () => engine.resize(false));
     window.addEventListener('pointerdown', () => AD.audio.init());
